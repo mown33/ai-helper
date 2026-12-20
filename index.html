@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프롬프트 치트시트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#111418; --card:#1a1f25; --line:#2a313a; --text:#e6e9ed; --dim:#9aa4af; --accent:#7cc4ff; --ok:#7ddc9a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, system-ui, sans-serif; font-size:15px; line-height:1.55; }
+  header { padding:20px 20px 8px; max-width:1200px; margin:0 auto; }
+  h1 { margin:0; font-size:22px; }
+  header p { margin:4px 0 0; color:var(--dim); font-size:13px; }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:8px 20px; display:flex; gap:6px; flex-wrap:wrap; z-index:2; }
+  nav a { color:var(--dim); text-decoration:none; font-size:13px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; }
+  nav a:hover { color:var(--text); border-color:var(--accent); }
+  main { max-width:1200px; margin:0 auto; padding:16px 20px 40px; display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); align-items:start; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  section.wide { grid-column:1 / -1; }
+  h2 { margin:0 0 10px; font-size:16px; color:var(--accent); }
+  .item { display:flex; gap:8px; align-items:flex-start; padding:7px 0; border-top:1px solid var(--line); }
+  .item:first-of-type { border-top:0; }
+  .item .t { flex:1; }
+  .item small { display:block; color:var(--dim); font-size:12px; }
+  button.copy { flex:none; background:transparent; color:var(--dim); border:1px solid var(--line); border-radius:6px; font:inherit; font-size:12px; padding:2px 8px; cursor:pointer; }
+  button.copy:hover { color:var(--text); border-color:var(--accent); }
+  button.copy.done { color:var(--ok); border-color:var(--ok); }
+  pre { margin:0; white-space:pre-wrap; background:#0d1013; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-family:inherit; font-size:14px; }
+  .row { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  ol, ul { margin:0; padding-left:20px; }
+  li { margin:3px 0; }
+  .bad { color:#ff9b9b; }
+  .good { color:var(--ok); }
+  footer { max-width:1200px; margin:0 auto; padding:0 20px 30px; color:var(--dim); font-size:12px; }
+  footer a { color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>프롬프트 치트시트</h1>
+  <p>Claude에게 말 걸기 전에 한 번 훑어보기. 복사 버튼을 누르면 바로 붙여 넣을 수 있어요.</p>
+</header>
+<nav>
+  <a href="#basic">기본 틀</a>
+  <a href="#lines">자주 쓰는 한 줄</a>
+  <a href="#situ">상황별</a>
+  <a href="#start">새 프로젝트 시작</a>
+  <a href="#avoid">피할 말</a>
+</nav>
+<main>
+
+  <section id="basic" class="wide">
+    <div class="row"><h2>1. 기본 틀 (이 순서로 쓰면 결과가 좋아요)</h2><button class="copy" data-target="tpl">복사</button></div>
+<pre id="tpl">[역할] 너는 ○○ 전문가야.
+[나] 나는 ○○이고, 수준은 ○○야. (예: 개발 경험 없는 초보)
+[목표] ○○를 하고 싶어. 이유는 ○○.
+[제약] ○○는 하지 마. 길이는 ○○. (예: 5줄 안으로)
+[결과물] ○○ 모양으로 줘. (예: 표 / 3단계 계획 / 채팅 답)
+[자료] 아래 자료를 먼저 써: ○○</pre>
+  </section>
+
+  <section id="lines">
+    <h2>2. 자주 쓰는 한 줄</h2>
+    <div class="item"><div class="t">결론부터 5줄 안으로 짧게 답해 줘.<small>답이 길어질 때</small></div><button class="copy">복사</button></div>
+    <div class="item"><div class="t">숫자와 사실에는 근거 링크를 달고, 근거가 없으면 모른다고 말해.<small>추정으로 틀리는 걸 막을 때</small></div><button class="copy">복사</button></div>
+    <div class="item"><div class="t">바로 만들지 말고 3~5단계 계획부터 보여 줘.<small>큰 작업 시작할 때</small></div><button class="copy">복사</button></div>
+    <div class="item"><div class="t">질문이 필요하면 한 번에 하나씩, 예시 답 2~3개와 함께 물어봐.<small>내가 뭘 원하는지 정리가 안 될 때</small></div><button class="copy">복사</button></div>
+    <div class="item"><div class="t">내 말을 목표 / 제약 / 결과물 3줄로 정리해서 확인해 줘.<small>두서없이 말했을 때</small></div><button class="copy">복사</button></div>
+    <div class="item"><div class="t">답마다 출처를 한 줄로 밝혀 줘: 일반 지식 / 공식 문서 / 내가 보낸 파일.<small>믿고 따라 해도 되는지 알고 싶을 때</small></div><button class="copy">복사</button></div>
+    <div class="item"><div class="t">이 프롬프트가 모호하거나 비효율적이면 짚어 주고, 더 나은 표현으로 고쳐 줘.<small>내 질문 실력 늘리고 싶을 때</small></div><button class="copy">복사</button></div>
+    <div class="item"><div class="t">내가 "만들어"라고 할 때까지는 채팅으로만 답해.<small>원치 않는 파일·페이지를 막을 때</small></div><button class="copy">복사</button></div>
+  </section>
+
+  <section id="situ">
+    <h2>3. 이럴 땐 이렇게</h2>
+    <div class="item"><div class="t"><b>결과가 마음에 안 들 때</b><small>"다시 해 줘" 대신 뭐가 싫은지 한 가지 + 마음에 드는 예시를 붙이기</small></div></div>
+    <div class="item"><div class="t"><b>대화가 길어져 답이 흐려질 때</b><small>지금까지 결론을 5줄로 요약받고, 그 요약을 들고 새 대화 시작</small></div></div>
+    <div class="item"><div class="t"><b>토큰 아끼고 싶을 때</b><small>이미 모은 자료·메모를 먼저 쓰라고 하고, 긴 조사는 시작 전에 물어보게 하기</small></div></div>
+    <div class="item"><div class="t"><b>한 번에 여러 일을 시킬 때</b><small>번호를 붙여 나눠 쓰고, 가장 중요한 것 하나를 먼저 표시</small></div></div>
+    <div class="item"><div class="t"><b>최신 정보가 필요할 때</b><small>"웹에서 찾아보고 링크 달아 줘"라고 꼭 붙이기 (기억으로 답하면 옛날 정보일 수 있음)</small></div></div>
+    <div class="item"><div class="t"><b>돈·투자 이야기일 때</b><small>짧게보다 정확하게. "빠진 위험이 있으면 길어져도 다 말해 줘"</small></div></div>
+  </section>
+
+  <section id="start">
+    <div class="row"><h2>4. 새 프로젝트 시작 양식 (8칸)</h2><button class="copy" data-target="start-tpl">복사</button></div>
+<pre id="start-tpl">1. 이름:
+2. 목표 한 줄:
+3. 왜 하나:
+4. 결과물 모양: (예: 대시보드 / 문서 / 채팅 답)
+5. 가진 자료:
+6. 하지 말 것:
+7. 내 수준:
+8. 답 길이: (예: 5줄 / 자세히)
+빈칸은 네가 한 번에 하나씩 질문해서 채워 줘.</pre>
+  </section>
+
+  <section id="avoid">
+    <h2>5. 피할 말 → 바꿀 말</h2>
+    <div class="item"><div class="t"><span class="bad">"알아서 잘 해 줘"</span><small class="good">→ "목표는 ○○, 결과물은 ○○ 모양으로"</small></div></div>
+    <div class="item"><div class="t"><span class="bad">"좀 더 좋게"</span><small class="good">→ "더 짧게 / 더 쉬운 말로 / 표로" 중 하나를 콕 집기</small></div></div>
+    <div class="item"><div class="t"><span class="bad">"이거 어때?" (자료 없이)</span><small class="good">→ 자료를 붙이고 "어떤 기준으로" 볼지 같이 말하기</small></div></div>
+    <div class="item"><div class="t"><span class="bad">"하지 마" 만 나열</span><small class="good">→ "대신 이렇게 해"로 바꿔 말하면 더 잘 따름</small></div></div>
+  </section>
+
+</main>
+<footer>
+  출처: 개인 작업 지침 정리 + <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Anthropic 프롬프트 작성 가이드</a>
+</footer>
+<script>
+  document.querySelectorAll('button.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = b.dataset.target ? document.getElementById(b.dataset.target) : b.parentElement.querySelector('.t');
+      var text = b.dataset.target ? el.innerText : el.childNodes[0].textContent.trim();
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = '복사됨'; b.classList.add('done');
+        setTimeout(function () { b.textContent = '복사'; b.classList.remove('done'); }, 1200);
+      });
+    });
+  });
+</script>
+</body>
+</html>
