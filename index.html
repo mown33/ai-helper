@@ -9,6 +9,11 @@
   :root { --bg:#111418; --card:#1a1f25; --line:#2a313a; --text:#e6e9ed; --dim:#9aa4af; --accent:#7cc4ff; --ok:#7ddc9a; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:Pretendard, system-ui, sans-serif; font-size:15px; line-height:1.55; }
+  .topbar { max-width:1200px; margin:0 auto; padding:12px 20px 0; display:flex; gap:14px; align-items:center; font-size:13px; }
+  .topbar b { margin-right:6px; }
+  .topbar .here { color:var(--accent); border-bottom:2px solid var(--accent); padding-bottom:2px; }
+  .topbar a { color:var(--dim); text-decoration:none; }
+  .topbar a:hover { color:var(--text); }
   header { padding:20px 20px 8px; max-width:1200px; margin:0 auto; }
   h1 { margin:0; font-size:22px; }
   header p { margin:4px 0 0; color:var(--dim); font-size:13px; }
@@ -37,6 +42,11 @@
 </style>
 </head>
 <body>
+<div class="topbar">
+  <b>AI 활용 도우미</b>
+  <span class="here">치트시트</span>
+  <a href="https://claude.ai/artifact/9eBnH7XuAjJXDdiFYceW9g" target="_blank" rel="noopener">내 AI 소식 ↗</a>
+</div>
 <header>
   <h1>프롬프트 치트시트</h1>
   <p>Claude에게 말 걸기 전에 한 번 훑어보기. 복사 버튼을 누르면 바로 붙여 넣을 수 있어요.</p>
